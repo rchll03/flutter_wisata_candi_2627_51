@@ -1,5 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_wisata_candi_2627_51/providers/auth_provider.dart';
+import 'package:provider/provider.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -63,7 +65,12 @@ class _SignInScreenState extends State<SignInScreen> {
                   //todo 7 Sign In
                   const SizedBox(height: 20),
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      final name = _usernameController.text.trim();
+                      if (name.isEmpty) return;
+                      context.read<AuthProvider>().signIn(name);
+                      Navigator.pop(context);
+                    },
                     child: const Text('Sign In'),
                   ),
                   //todo 8 Sign up
@@ -73,7 +80,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       text: 'Belum punya akun? ',
                       style: const TextStyle(
                         fontSize: 16,
-                        color: Color.fromARGB(255, 44, 12, 100),
+                        color: Colors.deepPurple,
                       ),
                       children: [
                         TextSpan(

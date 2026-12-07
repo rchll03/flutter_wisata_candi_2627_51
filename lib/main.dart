@@ -7,6 +7,7 @@ import 'package:flutter_wisata_candi_2627_51/screens/main_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/profile_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/search_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screens/sign_in_screen.dart';
+import 'package:flutter_wisata_candi_2627_51/screens/sign_up_screen.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -47,7 +48,7 @@ class MyApp extends StatelessWidget {
       // theme: ThemeData(
       //   colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       // ),
-      home: MainScreen(),
+      home: SignUpScreen(),
     );
   }
 }
