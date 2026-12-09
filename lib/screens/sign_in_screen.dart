@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_wisata_candi_2627_51/providers/auth_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -17,6 +18,41 @@ class _SignInScreenState extends State<SignInScreen> {
   String _errorText = "";
   bool _isSignedIn = false;
   bool _obscurePassword = true;
+
+  void _signIn() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String savedUsername = prefs.getString("username") ?? '';
+    final String savedPassword = prefs.getString("password") ?? '';
+
+    final String enteredUsername = _usernameController.text;
+    final String enteredPassword = _passwordController.text;
+    // print(savedUsername);
+    if (enteredUsername.isEmpty || enteredPassword.isEmpty) {
+      setState(() {
+        _errorText = "Nama Pengguna dan password harus diisi";
+      });
+
+      return;
+    }
+
+    if (savedUsername == enteredUsername && savedPassword == enteredPassword) {
+      _errorText = "";
+      _isSignedIn = true;
+      prefs.setBool('isSignedIn', true);
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
+      });
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Navigator.pushNamed(context, '/');
+      });
+    } else {
+      setState(() {
+        _errorText = "Nama pengguna atau sandi salah";
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,10 +102,11 @@ class _SignInScreenState extends State<SignInScreen> {
                   const SizedBox(height: 20),
                   ElevatedButton(
                     onPressed: () {
-                      final name = _usernameController.text.trim();
-                      if (name.isEmpty) return;
-                      context.read<AuthProvider>().signIn(name);
-                      Navigator.pop(context);
+                      // final name = _usernameController.text.trim();
+                      // if (name.isEmpty) return;
+                      // context.read<AuthProvider>().signIn(name);
+                      // Navigator.pop(context);
+                      _signIn();
                     },
                     child: const Text('Sign In'),
                   ),
@@ -89,7 +126,11 @@ class _SignInScreenState extends State<SignInScreen> {
                             color: Colors.blue,
                             decoration: TextDecoration.underline,
                           ),
-                          recognizer: TapGestureRecognizer()..onTap = () {},
+                          recognizer:
+                              TapGestureRecognizer()
+                                ..onTap = () {
+                                  Navigator.pushNamed(context, '/signup');
+                                },
                         ),
                       ],
                     ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_wisata_candi_2627_51/providers/auth_provider.dart';
+// import 'package:flutter_wisata_candi_2627_51/providers/auth_provider.dart';
 import 'package:flutter_wisata_candi_2627_51/providers/favorite_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -18,9 +18,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   int favoriteCandiCount = 0;
 
   void signIn() {
-    setState(() {
-      isSignedIn = true;
-    });
+    // setState(() {
+    //   isSignedIn=true;
+    // });
+    Navigator.pushNamed(context, "/signin");
   }
 
   void signOut() {
